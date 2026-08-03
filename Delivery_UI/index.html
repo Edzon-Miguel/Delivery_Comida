@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delivery de Comida</title>
+
+    <link rel="stylesheet" href="estilos.css">
+
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header>
+
+            <h1>🚚 Delivery de Comida</h1>
+
+            <p>
+                Sistema de generación de pedidos usando Kafka, MongoDB y API REST
+            </p>
+
+        </header>
+
+        <nav class="menu">
+
+            <button onclick="mostrarSeccion('pedido')">
+                📦 Nuevo Pedido
+            </button>
+
+            <button onclick="mostrarSeccion('dashboard')">
+                📊 Dashboard
+            </button>
+
+            <button onclick="mostrarSeccion('historial')">
+                📋 Historial
+            </button>
+
+        </nav>
+
+        <!-- ====================================== -->
+        <!-- NUEVO PEDIDO -->
+        <!-- ====================================== -->
+
+        <section id="pedido" class="seccion">
+
+            <div class="tarjeta">
+
+                <h2>Nuevo Pedido</h2>
+
+                <input id="usuario" type="text" placeholder="Usuario">
+
+                <input id="restaurante" type="text" placeholder="Restaurante">
+
+                <select id="zona">
+
+                    <option>Centro</option>
+                    <option>Norte</option>
+                    <option>Sur</option>
+                    <option>Este</option>
+                    <option>Oeste</option>
+
+                </select>
+
+                <input id="monto" type="number" placeholder="Monto">
+
+                <input id="cantidad" type="number" placeholder="Cantidad de productos">
+
+                <div class="botones">
+
+                    <button onclick="crearPedido()">
+                        Enviar Pedido
+                    </button>
+
+                    <button id="btnMasivos" onclick="generarPedidosMasivos()">
+                        Generar 1000 Pedidos
+                    </button>
+
+                </div>
+
+                <!-- NUEVO -->
+
+                <div id="estadoCarga" class="estadoCarga"></div>
+
+            </div>
+
+        </section>
+
+        <!-- ====================================== -->
+        <!-- DASHBOARD -->
+        <!-- ====================================== -->
+
+        <section id="dashboard" class="seccion" style="display:none;">
+
+            <h2>Dashboard</h2>
+
+            <div class="cards">
+
+                <div class="cardDashboard">
+
+                    <h3>Total Pedidos</h3>
+
+                    <h1 id="totalPedidos">0</h1>
+
+                </div>
+
+                <div class="cardDashboard">
+
+                    <h3>Total Monto</h3>
+
+                    <h1 id="totalMonto">L.0</h1>
+
+                </div>
+
+                <div class="cardDashboard">
+
+                    <h3>Zonas Activas</h3>
+
+                    <h1 id="zonasActivas">0</h1>
+
+                </div>
+
+                <div class="cardDashboard">
+
+                    <h3>Restaurantes</h3>
+
+                    <h1 id="totalRestaurantes">0</h1>
+
+                </div>
+
+            </div>
+
+            <div class="graficos">
+
+                <div class="grafico">
+
+                    <h3>Pedidos por Zona</h3>
+
+                    <canvas id="graficoZona"></canvas>
+
+                </div>
+
+                <div class="grafico">
+
+                    <h3>Top Restaurantes</h3>
+
+                    <canvas id="graficoRestaurantes"></canvas>
+
+                </div>
+
+                <div class="grafico">
+
+                    <h3>Monto por Zona</h3>
+
+                    <canvas id="graficoMonto"></canvas>
+
+                </div>
+
+                <div class="grafico">
+
+                    <h3>Saturación por Zona</h3>
+
+                    <canvas id="graficoSaturacion"></canvas>
+
+                </div>
+
+            </div>
+
+            <div class="actualizacion">
+
+                Última actualización:
+                <span id="ultimaActualizacion">--</span>
+
+            </div>
+
+        </section>
+
+        <!-- ====================================== -->
+        <!-- HISTORIAL -->
+        <!-- ====================================== -->
+
+        <section id="historial" class="seccion" style="display:none;">
+
+            <h2>Historial de Pedidos</h2>
+
+            <input id="buscar" type="text" placeholder="Buscar por restaurante...">
+
+            <table id="tablaPedidos">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Usuario</th>
+                        <th>Restaurante</th>
+                        <th>Zona</th>
+                        <th>Monto</th>
+                        <th>Cantidad</th>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+
+            <div class="paginacion">
+
+                <button onclick="paginaAnterior()">
+                    ⬅ Anterior
+                </button>
+
+                <span id="paginaActual">
+                    Página 1
+                </span>
+
+                <button onclick="paginaSiguiente()">
+                    Siguiente ➡
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
